@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "address": {
+      "type": "object",
+      "properties": {
+        "street": { "type": "string" },
+        "city": { "type": "string" },
+        "zip": { "type": "string", "pattern": "^\\d{5}$" }
+      },
+      "required": ["street", "city", "zip"],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "applicant": {
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "mailingAddress": { "$ref": "#/$defs/address" }
+      },
+      "required": ["fullName", "mailingAddress"],
+      "additionalProperties": false
+    },
+    "department": {
+      "type": "string",
+      "enum": ["engineering", "sales", "marketing"]
+    }
+  },
+  "required": ["applicant", "department"],
+  "additionalProperties": false
+}

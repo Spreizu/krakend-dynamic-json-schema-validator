@@ -1,0 +1,159 @@
+{
+  "version": 3,
+  "name": "dynamic-json-schema-validator example",
+  "port": 8080,
+  "plugin": {
+    "pattern": ".so",
+    "folder": "./"
+  },
+  "extra_config": {
+    "github_com/luraproject/lura/router/gin": {
+      "return_error_msg": true
+    }
+  },
+  "endpoints": [
+    {
+      "endpoint": "/forms/{id}/submit",
+      "method": "POST",
+      "backend": [
+        {
+          "url_pattern": "/__debug.json",
+          "host": ["http://schema-server:9001"],
+          "method": "GET"
+        }
+      ],
+      "extra_config": {
+        "plugin/req-resp-modifier": {
+          "name": ["dynamic-json-schema-validator"],
+          "dynamic-json-schema-validator": {
+            "schema_url_template": "/schemas/forms/{id}.json",
+            "schema_host": "http://schema-server:9001"
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "/api/{org}/forms/{form_id}",
+      "method": "POST",
+      "backend": [
+        {
+          "url_pattern": "/__debug.json",
+          "host": ["http://schema-server:9001"],
+          "method": "GET"
+        }
+      ],
+      "extra_config": {
+        "plugin/req-resp-modifier": {
+          "name": ["dynamic-json-schema-validator"],
+          "dynamic-json-schema-validator": {
+            "schema_url_template": "/schemas/{org}/{form_id}.json",
+            "cache_ttl": "10m",
+            "schema_host": "http://schema-server:9001"
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "/orders",
+      "method": "POST",
+      "backend": [
+        {
+          "url_pattern": "/__debug.json",
+          "host": ["http://schema-server:9001"],
+          "method": "GET"
+        }
+      ],
+      "extra_config": {
+        "plugin/req-resp-modifier": {
+          "name": ["dynamic-json-schema-validator"],
+          "dynamic-json-schema-validator": {
+            "schema_url_template": "/schemas/order.json",
+            "cache_ttl": "30s",
+            "schema_host": "http://schema-server:9001"
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "/users/{id}/profile",
+      "method": "PUT",
+      "backend": [
+        {
+          "url_pattern": "/__debug.json",
+          "host": ["http://schema-server:9001"],
+          "method": "GET"
+        }
+      ],
+      "extra_config": {
+        "plugin/req-resp-modifier": {
+          "name": ["dynamic-json-schema-validator"],
+          "dynamic-json-schema-validator": {
+            "schema_url_template": "/schemas/user-profile.json",
+            "cache_ttl": "1h",
+            "schema_host": "http://schema-server:9001"
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "/payments",
+      "method": "POST",
+      "backend": [
+        {
+          "url_pattern": "/__debug.json",
+          "host": ["http://schema-server:9001"],
+          "method": "GET"
+        }
+      ],
+      "extra_config": {
+        "plugin/req-resp-modifier": {
+          "name": ["dynamic-json-schema-validator"],
+          "dynamic-json-schema-validator": {
+            "schema_url_template": "/schemas/payment.json",
+            "schema_host": "http://schema-server:9001"
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "/events",
+      "method": "POST",
+      "backend": [
+        {
+          "url_pattern": "/__debug.json",
+          "host": ["http://schema-server:9001"],
+          "method": "GET"
+        }
+      ],
+      "extra_config": {
+        "plugin/req-resp-modifier": {
+          "name": ["dynamic-json-schema-validator"],
+          "dynamic-json-schema-validator": {
+            "schema_url_template": "/schemas/event.json",
+            "schema_host": "http://schema-server:9001"
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "/webhooks",
+      "method": "POST",
+      "backend": [
+        {
+          "url_pattern": "/__debug.json",
+          "host": ["http://schema-server:9001"],
+          "method": "GET"
+        }
+      ],
+      "extra_config": {
+        "plugin/req-resp-modifier": {
+          "name": ["dynamic-json-schema-validator"],
+          "dynamic-json-schema-validator": {
+            "schema_url_template": "/schemas/webhook.json",
+            "schema_host": "http://schema-server:9001"
+          }
+        }
+      }
+    }
+  ]
+}

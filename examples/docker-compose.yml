@@ -1,0 +1,20 @@
+services:
+  krakend:
+    build:
+      context: ..
+      dockerfile: examples/Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./krakend.docker.json:/app/krakend.docker.json:ro
+    depends_on:
+      - schema-server
+
+  schema-server:
+    image: python:3-slim
+    working_dir: /serve
+    volumes:
+      - ./:/serve:ro
+    command: python -m http.server 9001 --bind 0.0.0.0
+    ports:
+      - "9001:9001"

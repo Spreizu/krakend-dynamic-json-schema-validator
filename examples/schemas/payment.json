@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "method": {
+      "type": "string",
+      "enum": ["credit_card", "bank_transfer", "digital_wallet"]
+    },
+    "amount": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    }
+  },
+  "required": ["method", "amount", "currency"],
+  "oneOf": [
+    {
+      "properties": {
+        "method": { "const": "credit_card" },
+        "details": {
+          "type": "object",
+          "properties": {
+            "cardNumber": { "type": "string", "pattern": "^[0-9]{13,19}$" },
+            "expiryMonth": { "type": "integer", "minimum": 1, "maximum": 12 },
+            "expiryYear": { "type": "integer", "minimum": 2024 },
+            "cvv": { "type": "string", "pattern": "^[0-9]{3,4}$" }
+          },
+          "required": ["cardNumber", "expiryMonth", "expiryYear", "cvv"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["details"]
+    },
+    {
+      "properties": {
+        "method": { "const": "bank_transfer" },
+        "details": {
+          "type": "object",
+          "properties": {
+            "accountNumber": { "type": "string", "minLength": 1 },
+            "routingNumber": { "type": "string", "pattern": "^[0-9]{9}$" },
+            "bankName": { "type": "string", "minLength": 1 }
+          },
+          "required": ["accountNumber", "routingNumber", "bankName"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["details"]
+    },
+    {
+      "properties": {
+        "method": { "const": "digital_wallet" },
+        "details": {
+          "type": "object",
+          "properties": {
+            "provider": { "type": "string", "enum": ["paypal", "apple_pay", "google_pay"] },
+            "walletId": { "type": "string", "minLength": 1 }
+          },
+          "required": ["provider", "walletId"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["details"]
+    }
+  ]
+}

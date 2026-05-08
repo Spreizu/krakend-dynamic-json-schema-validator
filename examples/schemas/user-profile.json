@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "displayName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bio": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "website": {
+      "type": "string",
+      "format": "uri"
+    },
+    "joinedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": ["displayName"],
+  "additionalProperties": false
+}
